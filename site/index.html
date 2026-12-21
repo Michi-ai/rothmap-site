@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Michael Roth – rothmap.ai</title>
-<meta name="description" content="Michael Roth über KI und Adaption: wie Menschen neue Technologie wirklich übernehmen. Next Rothmap.">
+<meta name="description" content="Michael Roth – KI im Alltag ankommen lassen. Die nächste Roadmap.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230A0A0A%22/%3E%3Ctext x=%224%22 y=%2223%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2217%22 fill=%22%23F4EFE4%22%3EM%3C/text%3E%3Ccircle cx=%2226%22 cy=%2221%22 r=%223%22 fill=%22%23F3A09F%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts.css">
 <style>
@@ -107,13 +107,101 @@ footer p{margin:4px 0}
 .fine{color:var(--mute);font-size:13px;margin:22px 0 0}
 @media(max-width:820px){.hp{grid-template-columns:minmax(0,1fr)}.also{border-left:0;padding-left:0}.top5 li{grid-template-columns:48px 44px minmax(0,1fr)}}
 
+/* Leseroute */
+.lr{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 24px;position:relative}
+.lr::before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;background:var(--line);border-radius:2px}
+.lr::after{content:"";position:absolute;left:0;right:0;top:9px;height:4px;background:var(--pi);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform 2.2s cubic-bezier(.3,.6,.2,1)}
+.lr.on::after{transform:none}
+.lr li{position:relative;z-index:1;padding-top:44px;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.lr li::before{content:"";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--bg);border:4px solid var(--line);transition:border-color .4s,background .4s}
+.lr.on li{opacity:1;transform:none}.lr.on li::before{border-color:var(--pi);background:var(--pi)}
+.lr.on li:nth-child(2),.lr.on li:nth-child(2)::before{transition-delay:.4s}.lr.on li:nth-child(3),.lr.on li:nth-child(3)::before{transition-delay:.8s}.lr.on li:nth-child(4),.lr.on li:nth-child(4)::before{transition-delay:1.2s}.lr.on li:nth-child(5),.lr.on li:nth-child(5)::before{transition-delay:1.6s}
+.lr small{font-family:var(--hand);font-size:22px;color:var(--pi);display:block;margin-bottom:6px}
+.lr a{text-decoration:none}.lr a:hover b{color:var(--pi)}
+.lr b{display:block;font:800 21px/1.15 "Roboto Condensed",sans-serif;text-transform:uppercase}
+.lr em{display:block;font-style:normal;color:var(--mute);font-size:14px;margin:8px 0 10px}
+.lr p{margin:0;color:#cfccc5;font-size:15px}
+@media(max-width:980px){.lr{grid-template-columns:minmax(0,1fr);gap:0}.lr::before,.lr::after{left:9px;right:auto;top:0;bottom:0;width:4px;height:auto}.lr::after{transform:scaleY(0);transform-origin:top}.lr.on::after{transform:none}.lr li{padding:0 0 36px 44px}}
+
+/* Impact Square */
+.isq{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:36px;align-items:center}
+.sq{position:relative;aspect-ratio:1/1;max-width:600px;width:100%}
+.sq .fr{position:absolute;inset:13%}
+.sd{position:absolute;background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}
+.sd::before{content:"";position:absolute;background:var(--ink);opacity:.75;transition:transform .9s cubic-bezier(.3,.6,.2,1),background .25s,opacity .25s}
+.sd-t,.sd-b{left:0;right:0;height:44px}.sd-t{top:-22px}.sd-b{bottom:-22px}
+.sd-l,.sd-r{top:0;bottom:0;width:44px}.sd-l{left:-22px}.sd-r{right:-22px}
+.sd-t::before,.sd-b::before{left:0;right:0;top:50%;height:2px;margin-top:-1px;transform:scaleX(0)}
+.sd-l::before,.sd-r::before{top:0;bottom:0;left:50%;width:2px;margin-left:-1px;transform:scaleY(0)}
+.sd-t::before{transform-origin:left}.sd-r::before{transform-origin:top}.sd-b::before{transform-origin:right}.sd-l::before{transform-origin:bottom}
+.sd-t::before{height:7px;margin-top:-3.5px;background:var(--pi);opacity:1}
+.sq.on .sd::before{transform:none}
+.sq.on .sd-r::before{transition-delay:.5s}.sq.on .sd-b::before{transition-delay:1s}.sq.on .sd-l::before{transition-delay:1.5s}
+.sd b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;background:var(--bg);padding:6px 12px;font:800 clamp(14px,1.5vw,19px)/1 "Roboto Condensed",sans-serif;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;border:1px solid transparent;border-radius:3px;transition:transform .45s cubic-bezier(.2,1.5,.4,1),opacity .3s,border-color .25s,color .25s}
+.sd b em{font-style:normal;color:var(--pi);margin-right:8px}
+.sq.on .sd b{transform:translate(-50%,-50%) scale(1);opacity:1}
+.sq.on .sd-t b{transition-delay:.4s}.sq.on .sd-r b{transition-delay:.9s}.sq.on .sd-b b{transition-delay:1.4s}.sq.on .sd-l b{transition-delay:1.9s}
+.sd:hover b,.sd.sel b{border-color:var(--pi);color:var(--pi)}
+.sd:not(.sd-t):hover::before,.sd.sel:not(.sd-t)::before{background:var(--pi);opacity:1}
+.sd:focus-visible{outline:none}.sd:focus-visible b{outline:2px solid var(--pi);outline-offset:3px}
+.hum{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1/1;transform:translate(-50%,-50%) scale(0);border-radius:50%;background:var(--pi);color:#111;border:0;cursor:pointer;display:grid;place-items:center;text-align:center;font:800 clamp(13px,1.4vw,18px)/1.05 "Roboto Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;transition:transform .6s cubic-bezier(.2,1.4,.4,1) 2.3s}
+.sq.on .hum{transform:translate(-50%,-50%) scale(1)}
+.ring{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:1/1;transform:translate(-50%,-50%);opacity:0;transition:opacity .8s 2.6s}
+.sq.on .ring{opacity:1}
+.ring svg{width:100%;height:100%;overflow:visible;animation:spin 28s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring circle{fill:none;stroke:var(--pi);stroke-width:1.2;stroke-dasharray:3 5;opacity:.8}
+.ring path{fill:var(--pi)}
+.chk{position:absolute;left:50%;top:calc(50% + 27%);transform:translate(-50%,-50%);background:var(--bg);border:1px dashed var(--pi);border-radius:20px;color:var(--pi);font:700 22px/1 var(--hand);padding:4px 14px;cursor:pointer;opacity:0;transition:opacity .6s 2.8s}
+.sq.on .chk{opacity:1}
+.chk:hover,.chk.sel{background:var(--pi);color:#111}
+.isq .det{min-height:300px}
+.det .lq{font-size:clamp(18px,1.6vw,22px);line-height:1.4;color:var(--ink);margin-bottom:18px}
+.det dl{margin:0 0 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
+.det dt{color:var(--mute);font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding-top:3px}.det dd{margin:0;color:#dedbd4}
+.seq{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:40px;font:800 clamp(15px,1.6vw,20px)/1 "Roboto Condensed",sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.seq span{color:var(--mute)}.seq b:first-child{color:var(--pi)}
+.seqn{color:var(--mute);margin:12px 0 0;max-width:62ch}
+@media(max-width:900px){.isq{grid-template-columns:minmax(0,1fr)}.sd b{font-size:12px;padding:5px 8px;letter-spacing:.05em}.sd b em{margin-right:5px}.chk{font-size:18px}.isq .det{min-height:0}.det dl{grid-template-columns:minmax(0,1fr);gap:2px}.det dd{margin-bottom:10px}}
+@media(prefers-reduced-motion:reduce){.sd::before,.sd b,.hum,.ring,.chk{transition:none!important}.ring svg{animation:none}}
+
+/* Map */
+.mp{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
+.field{position:relative;aspect-ratio:4/3;border:1px solid var(--line);border-radius:6px;background:radial-gradient(circle at 50% 50%,#141312 0,#0d0d0c 70%)}
+.ax{position:absolute;background:var(--pi);opacity:.55;transition:transform 1.4s cubic-bezier(.3,.6,.2,1)}
+.ax-x{left:0;right:0;top:50%;height:1px;transform:scaleX(0)}.ax-y{top:0;bottom:0;left:50%;width:1px;transform:scaleY(0)}
+.mp.on .ax{transform:none}
+.q{position:absolute;font:800 clamp(11px,1.05vw,14px)/1 "Roboto Condensed",sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#3a3937}
+.q1{left:16px;top:16px}.q2{right:16px;top:16px;text-align:right}.q3{left:16px;bottom:16px}.q4{right:16px;bottom:16px;text-align:right}
+.al{position:absolute;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.al-t{left:50%;top:-26px;transform:translateX(-50%)}.al-b{left:50%;bottom:-26px;transform:translateX(-50%)}
+.al-l{left:0;bottom:-26px}.al-r{right:0;bottom:-26px}
+.pt{position:absolute;transform:translate(-50%,-50%) scale(0);display:flex;align-items:center;gap:10px;background:none;border:0;padding:6px;color:var(--ink);cursor:pointer;font:500 clamp(12px,1.1vw,15px)/1.1 Inter,sans-serif;white-space:nowrap;transition:transform .5s cubic-bezier(.2,1.5,.4,1),opacity .3s}
+.pt i{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);transition:transform .25s,box-shadow .25s}
+.pt.mine i{background:var(--pi);border-color:var(--pi);width:20px;height:20px}
+.pt.mine{color:var(--pi);font-weight:700}
+.pt.l{flex-direction:row-reverse}
+.mp.on .pt{transform:translate(-50%,-50%) scale(1)}
+.pt:hover i,.pt.sel i{transform:scale(1.35);box-shadow:0 0 0 6px rgba(243,160,159,.18)}
+.pt.dim{opacity:.15;pointer-events:none}
+.pt:focus-visible{outline:2px solid var(--pi);outline-offset:2px;border-radius:4px}
+.det{border-left:4px solid var(--pi);padding:4px 0 4px 22px;min-height:240px}
+.det small{font-family:var(--hand);font-size:24px;color:var(--pi)}
+.det h3{font:800 clamp(24px,2.4vw,32px)/1.05 "Roboto Condensed",sans-serif;text-transform:uppercase;margin:6px 0 12px}
+.det p{color:#dedbd4;margin:0 0 12px}.det em{display:block;font-style:normal;color:var(--mute);font-size:14px;margin-bottom:12px}
+.det a.go{display:inline-block;color:var(--pi);text-decoration:none;border-bottom:2px solid var(--pi);padding-bottom:2px;font-weight:500}
+.mfilter{display:flex;gap:8px;margin-top:44px}
+.mfilter button{font:500 14px/1 Inter,sans-serif;background:none;color:var(--mute);border:1px solid var(--line);border-radius:3px;padding:10px 14px;cursor:pointer}
+.mfilter button.on{color:#111;background:var(--pi);border-color:var(--pi)}
+@media(max-width:900px){.mp{grid-template-columns:minmax(0,1fr)}.field{aspect-ratio:1/1}.pt span{display:none}.pt.sel span{display:inline;position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:12px;margin-top:2px}.det{min-height:0;margin-top:16px}.mfilter{margin-top:20px}.q{font-size:10px;line-height:1.35;max-width:38%;letter-spacing:.1em}.q1,.q2{top:12px}.q3,.q4{bottom:12px}.q1,.q3{left:12px}.q2,.q4{right:12px}}
+
 /* Bühnen */
 .buehne ul{list-style:none;margin:28px 0 0;padding:0}
 .buehne li{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.4fr);gap:20px;padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
 .buehne span{color:var(--mute);font-size:14px}.buehne b{font-weight:500}.buehne a{text-decoration:none}.buehne a:hover b{color:var(--pi)}.buehne em{font-style:normal;color:#cfccc5}
 .lead2{color:#cfccc5;max-width:34em;margin:18px 0 0}
-@media(max-width:820px){nav div{gap:14px;font-size:14px}nav div a[href="#route"],nav div a[href="#gelesen"],nav div a[href="#artikel"]{display:none}.buehne li{grid-template-columns:52px minmax(0,1fr)}.buehne em{grid-column:2}}
-@media(max-width:820px){nav div{gap:14px;font-size:14px}nav div a[href="#route"],nav div a[href="#gelesen"],nav div a[href="#artikel"]{display:none}
+@media(max-width:820px){nav div{gap:14px;font-size:14px}nav div a[href="#square"],nav div a[href="#route"],nav div a[href="#charts"]{display:none}.buehne li{grid-template-columns:52px minmax(0,1fr)}.buehne em{grid-column:2}}
+@media(max-width:820px){nav div{gap:14px;font-size:14px}nav div a[href="#route"],nav div a[href="#charts"]{display:none}
  .hero .road{object-position:68% 50%}
  .hero .stage::after{background:linear-gradient(0deg,rgba(10,10,10,.95) 0%,rgba(10,10,10,.5) 45%,transparent 70%)}
  .hero .hand{left:auto;right:16px;top:14%;font-size:28px}
@@ -125,11 +213,11 @@ footer p{margin:4px 0}
  .st .dot{left:11px;top:34px}
  .st:nth-child(odd of .st) figure{order:0}
 }
-@media(prefers-reduced-motion:reduce){.top5 li{opacity:1!important;transform:none!important}*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.st figure img{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.top5 li,.lr li{opacity:1!important;transform:none!important}.ax{transform:none!important}.pt{transform:translate(-50%,-50%)!important}.lr::after{transform:none!important}*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.st figure img{transform:none!important}}
 </style>
 </head>
 <body>
-<nav><b>roth<span>map</span>.ai</b><div><a href="#route">Route</a><a href="#charts">Hitparade</a><a href="#artikel">Artikel</a><a href="#gelesen">Gelesen</a><a href="https://www.linkedin.com/in/michael-roth-marketing" rel="noopener" target="_blank">LinkedIn</a><a href="#kontakt">Kontakt</a></div></nav>
+<nav><b>roth<span>map</span>.ai</b><div><a href="#square">Square</a><a href="#route">Route</a><a href="#charts">Hitparade</a><a href="#map">Map</a><a href="https://www.linkedin.com/in/michael-roth-marketing" rel="noopener" target="_blank">LinkedIn</a><a href="#kontakt">Kontakt</a></div></nav>
 
 <header class="hero" id="hero">
  <div class="stage">
@@ -154,6 +242,28 @@ footer p{margin:4px 0}
  </div>
 </div></section>
 
+<section id="square" class="band" style="padding-top:0"><div class="w">
+ <p class="kick">Meine Leitlinie · Der Mensch in der Mitte</p>
+ <h2>Das Impact Square<span class="dot-s">.</span></h2>
+ <p class="lead" style="max-width:62ch">Fast alle haben heute Zugang zu KI, die Ergebnisse gehen trotzdem weit auseinander. Den Unterschied machen vier Entscheidungen, die du in jeder Interaktion triffst, auch wenn du sie nicht bewusst triffst. Klick auf eine Seite.</p>
+ <div class="isq">
+  <div class="sq" id="sq">
+   <div class="fr">
+    <button class="sd sd-t" data-k="0"><b><em>1</em>Aufgabe</b></button>
+    <button class="sd sd-r" data-k="1"><b><em>2</em>Modell</b></button>
+    <button class="sd sd-b" data-k="2"><b><em>3</em>Kontext</b></button>
+    <button class="sd sd-l" data-k="3"><b><em>4</em>Prompt</b></button>
+   </div>
+   <div class="ring" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48"/><path d="M50 -1 l5 3 -5 3z"/></svg></div>
+   <button class="hum" data-k="5">Mensch</button>
+   <button class="chk" data-k="4">prüfen</button>
+  </div>
+  <aside class="det" id="sqd" aria-live="polite"></aside>
+ </div>
+ <div class="seq" aria-label="Reihenfolge"><b>Aufgabe</b><span>→</span><b>Modell</b><span>→</span><b>Kontext</b><span>→</span><b>Prompt</b></div>
+ <p class="seqn">Die Reihenfolge ist der Punkt: Der Prompt kommt zuletzt, weil er nur noch im Raum arbeitet, den die anderen drei Hebel übrig lassen. Wenn die Zeit knapp ist, gehört sie nach vorne.</p>
+</div></section>
+
 <section id="route" class="band" style="padding-top:0"><div class="w">
  <h2>Die Route<span class="dot-s">.</span></h2>
  <div class="route" id="rt">
@@ -167,7 +277,7 @@ footer p{margin:4px 0}
 </div></section>
 
 <section id="charts" class="band" style="padding-top:0"><div class="w">
- <p class="kick">Meine Werkzeuge · Charts KW 47</p>
+ <p class="kick">Hebel 2: Modell · Charts KW 47</p>
  <h2>Michis Hitparade<span class="dot-s">.</span></h2>
  <div class="hp">
   <ol class="top5">
@@ -192,24 +302,24 @@ footer p{margin:4px 0}
  <p class="fine">Platzierung rein subjektiv, Stand 11/2026. Keine bezahlte Empfehlung.</p>
 </div></section>
 
-<section id="artikel" class="band" style="padding-top:0"><div class="w buehne">
- <h2>Geschrieben<span class="dot-s">.</span></h2>
- <p class="lead2">Was ich über Adaption denke, steht auch in Fachzeitschriften. Beide Artikel sind frei lesbar.</p>
- <ul>
-  <li><span>2026</span><a href="https://doi.org/10.1007/s00146-026-03268-3" rel="noopener" target="_blank"><b>Static models for a dynamic world: why TAM and UTAUT fail for AI, and what we need instead</b></a><em>AI &amp; Society. Warum die klassischen Modelle zur Technologieakzeptanz bei KI zu kurz greifen.</em></li>
-  <li><span>2026</span><a href="https://doi.org/10.1016/j.chbah.2026.100444" rel="noopener" target="_blank"><b>The Impact Square: Four levers of human responsibility from conversational to agentic AI</b></a><em>Computers in Human Behavior: Artificial Humans. Das Wirkquadrat: vier Hebel, mit denen Menschen Verantwortung behalten.</em></li>
- </ul>
-</div></section>
-
-<section id="gelesen" class="band" style="padding-top:0"><div class="w buehne">
- <h2>Gelesen<span class="dot-s">.</span></h2>
- <p class="lead2">Studien, die ich empfehle, wenn es um KI im echten Arbeitsalltag geht.</p>
- <ul>
-  <li><span>2026</span><a href="https://doi.org/10.1287/orsc.2025.21838" rel="noopener" target="_blank"><b>Navigating the Jagged Technological Frontier</b></a><em>Dell’Acqua, Mollick u. a., Organization Science. KI macht Beraterinnen und Berater bei manchen Aufgaben schneller und besser, bei anderen schlechter. Die Grenze ist unsichtbar und zackig.</em></li>
-  <li><span>2025</span><a href="https://doi.org/10.1093/qje/qjae044" rel="noopener" target="_blank"><b>Generative AI at Work</b></a><em>Brynjolfsson, Li, Raymond, Quarterly Journal of Economics. Im Kundenservice profitieren vor allem die Neuen: Erfahrungswissen wird über KI weitergegeben.</em></li>
-  <li><span>2026</span><a href="https://doi.org/10.1287/mnsc.2025.02523" rel="noopener" target="_blank"><b>The Rapid Adoption of Generative AI</b></a><em>Bick, Blandin, Deming, Management Science. Generative KI verbreitet sich schneller als PC und Internet. Die Frage ist nicht mehr ob, sondern wie gut.</em></li>
-  <li><span>2023</span><a href="https://doi.org/10.1126/science.adh2586" rel="noopener" target="_blank"><b>Experimental evidence on the productivity effects of generative AI</b></a><em>Noy, Zhang, Science. Das Experiment, mit dem vieles begann: Schreibaufgaben gehen deutlich schneller, und die Qualität steigt.</em></li>
- </ul>
+<section id="map" class="band" style="padding-top:0"><div class="w">
+ <p class="kick">Geschrieben und gelesen</p>
+ <h2>Die Map<span class="dot-s">.</span></h2>
+ <p class="lead2">Wer übernimmt KI, und was leistet ein Text dazu? Meine Artikel in Lachs, meine Lesetipps hell. Klick auf einen Punkt.</p>
+ <div class="mp" id="mp">
+  <div class="field" id="field">
+   <span class="ax ax-x"></span><span class="ax ax-y"></span>
+   <span class="q q1">Mensch · gestalten</span><span class="q q2">Organisation · gestalten</span><span class="q q3">Mensch · messen</span><span class="q q4">Organisation · messen</span>
+   <span class="al al-t">Erklären &amp; gestalten ↑</span><span class="al al-b">↓ Messen</span><span class="al al-l">← Mensch</span><span class="al al-r">Organisation →</span>
+  </div>
+  <aside class="det" id="det" aria-live="polite">
+   <small>Die Map</small>
+   <h3>Wo die Forschung steht, und wo ich.</h3>
+   <p>Die meisten Studien messen, was KI mit einzelnen Menschen macht. Meine Arbeit liegt oben: Modelle und Rahmen dafür, wie Menschen und Organisationen KI verantwortungsvoll übernehmen.</p>
+   <p class="fine">Einordnung nach Quadranten, mein Urteil und keine Messung.</p>
+  </aside>
+ </div>
+ <div class="mfilter" role="group" aria-label="Filter"><button data-f="all" class="on">Alle</button><button data-f="mine">Geschrieben</button><button data-f="read">Gelesen</button></div>
 </div></section>
 
 <div class="wide"><img id="wp" loading="lazy" src="img/balance.webp" alt="Michael balanciert auf einer Slackline zwischen Bäumen im Wald"><div class="note" aria-hidden="true">Adaption ist Balance:<br>neugierig bleiben, ohne zu fallen.</div></div>
@@ -220,7 +330,7 @@ footer p{margin:4px 0}
 </div></section>
 
 <footer class="band" style="padding-block:28px"><div class="w">
- <p><b>Impressum und Offenlegung</b> (§ 5 ECG, § 25 MedienG): Medieninhaber und Herausgeber Michael Roth, Hangweg 61, 9710 Bogoriach, Österreich. E-Mail: next@rothmap.ai. Grundlegende Richtung: persönliche Informationen über Künstliche Intelligenz und ihre Adaption.</p>
+ <p><b>Impressum und Offenlegung</b> (§ 5 ECG, § 25 MedienG): Medieninhaber und Herausgeber Michael Roth, Hangweg 61, 9710 Pogöriach, Österreich. E-Mail: next@rothmap.ai. Grundlegende Richtung: persönliche Informationen über Künstliche Intelligenz und ihre Adaption.</p>
  <p>Keine Cookies, kein Tracking.</p>
 </div></footer>
 
@@ -233,7 +343,37 @@ footer p{margin:4px 0}
 
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{rootMargin:'0px 0px -35% 0px'});
  sts.forEach(s=>io.observe(s));
- document.querySelectorAll('.hp').forEach(h=>io.observe(h));
+ document.querySelectorAll('.hp,.lr').forEach(h=>io.observe(h));
+ const SQ=[
+  {s:'Hebel 1',n:'Aufgabe',q:'Was genau soll herauskommen, für wen, und woran erkenne ich, dass es passt?',f:'Technisch korrekt, aber am Thema vorbei.',h:'Zweck, Zielgruppe und Kriterien nennen. Und davor: überhaupt erkennen, dass KI hier helfen kann.',x:'Meine These: Besser als die Aufgabe definiert ist, wird das Ergebnis nicht. Deshalb ist diese Seite dicker.'},
+  {s:'Hebel 2',n:'Modell',q:'Welches System passt zu dieser Aufgabe?',f:'Ein Werkzeug für alles. Flüssig, aber nicht überprüfbar, veraltet oder fachfremd.',h:'Die Passung prüfen: Generalisten für Breite, Spezialisten für Tiefe und Belege.',x:'<a class="go" href="#charts">Welche ich gerade nutze: meine Hitparade</a>'},
+  {s:'Hebel 3',n:'Kontext',q:'Was muss das System bekommen, das es nicht wissen kann?',f:'Generisch. Die eigene Situation wird ignoriert, Bekanntes neu erfunden.',h:'Quellen, Vorgaben und Standards auswählen, filtern und mitgeben.'},
+  {s:'Hebel 4',n:'Prompt',q:'Wie formuliere ich die Anweisung eindeutig?',f:'Inhalt stimmt, aber Form, Umfang oder Ton passen nicht.',h:'Rolle, Form, Ton und Aufbau festlegen.',x:'Der sichtbarste Hebel, und deshalb der meistüberschätzte.'},
+  {s:'Der Rückweg',n:'Prüfen',q:'Erfüllt das Ergebnis die Kriterien, die ich bei der Aufgabe festgelegt habe?',f:'Übernommen, obwohl es die Kriterien nicht erfüllt.',h:'Vor dem Weiterverwenden gegen die Kriterien prüfen. Was nicht passt, zeigt, welcher Hebel nachzustellen ist.',x:'Prüfen ist kein fünfter Hebel. Es schließt den Kreis, und es ist der Schritt, der am häufigsten fehlt.'},
+  {s:'Impact Square',n:'Mensch in der Mitte',q:'Wer ein Ergebnis übernimmt, verantwortet es. Egal, wie gut das System ist.',d:'Die vier Hebel stellt, wer sie kontrolliert. Im Chat bist das meistens du. Bei KI-Agenten und in Unternehmen verteilen sich die Hebel auf mehrere Beteiligte, aber es gibt sie weiterhin.',x:'<a class="go" href="https://doi.org/10.1016/j.chbah.2026.100444" target="_blank" rel="noopener">Zum Artikel</a>'}];
+ const sq=$('sq'),sqd=$('sqd'),sqb=[...sq.querySelectorAll('button')];
+ const sqShow=k=>{const v=SQ[k];sqb.forEach(b=>b.classList.toggle('sel',b.dataset.k==k));
+  sqd.innerHTML='<small>'+v.s+'</small><h3>'+v.n+'</h3><p class="lq">'+v.q+'</p>'+(v.f?'<dl><dt>Typischer Fehler</dt><dd>'+v.f+'</dd><dt>Was hilft</dt><dd>'+v.h+'</dd></dl>':'<p>'+v.d+'</p>')+(v.x?'<p>'+v.x+'</p>':'')};
+ sqb.forEach(b=>b.addEventListener('click',()=>sqShow(+b.dataset.k)));
+ sqShow(5);io.observe(sq);
+ const P=[
+  {k:'mine',x:28,y:42,n:'TAM & UTAUT',t:'Static models for a dynamic world: why TAM and UTAUT fail for AI, and what we need instead',a:'Michael Roth · AI & Society 2026',d:'Warum die klassischen Modelle zur Technologieakzeptanz bei KI zu kurz greifen und was wir stattdessen brauchen.',u:'https://doi.org/10.1007/s00146-026-03268-3'},
+  {k:'mine',x:42,y:20,n:'Impact Square',t:'The Impact Square: Four levers of human responsibility from conversational to agentic AI',a:'Michael Roth · Computers in Human Behavior: Artificial Humans 2026',d:'Das Wirkquadrat: vier Hebel, mit denen Menschen Verantwortung behalten, vom Chatbot bis zum KI-Agenten.',u:'https://doi.org/10.1016/j.chbah.2026.100444'},
+  {k:'read',x:12,y:28,n:'Co-Intelligence',t:'Co-Intelligence: Living and Working with AI',a:'Ethan Mollick · Buch, Portfolio 2024',d:'Wie man KI als Mitdenker behandelt und nicht als Werkzeug. Mein Buchtipp für den Einstieg.',u:''},
+  {k:'read',x:16,y:64,n:'Noy & Zhang',t:'Experimental evidence on the productivity effects of generative AI',a:'Noy, Zhang · Science 2023',d:'Das Experiment, mit dem vieles begann: Schreibaufgaben gehen deutlich schneller, und die Qualität steigt.',u:'https://doi.org/10.1126/science.adh2586'},
+  {k:'read',x:36,y:74,n:'Jagged Frontier',t:'Navigating the Jagged Technological Frontier',a:'Dell’Acqua, Mollick u. a. · Organization Science 2026',d:'Bei manchen Aufgaben macht KI besser, bei anderen schlechter. Die Grenze ist unsichtbar und zackig.',u:'https://doi.org/10.1287/orsc.2025.21838',l:1},
+  {k:'read',x:20,y:86,n:'Rapid Adoption',t:'The Rapid Adoption of Generative AI',a:'Bick, Blandin, Deming · Management Science 2026',d:'Generative KI verbreitet sich schneller als PC und Internet. Die Frage ist nicht mehr ob, sondern wie gut.',u:'https://doi.org/10.1287/mnsc.2025.02523'},
+  {k:'read',x:72,y:80,n:'GenAI at Work',t:'Generative AI at Work',a:'Brynjolfsson, Li, Raymond · Quarterly Journal of Economics 2025',d:'Im Kundenservice profitieren vor allem die Neuen, weil Erfahrungswissen über KI weitergegeben wird.',u:'https://doi.org/10.1093/qje/qjae044'},
+  {k:'read',x:72,y:28,n:'Power and Prediction',t:'Power and Prediction: The Disruptive Economics of Artificial Intelligence',a:'Agrawal, Gans, Goldfarb · Buch, Harvard Business Review Press 2022',d:'Der große Hebel liegt nicht in einzelnen Aufgaben, sondern im Umbau ganzer Entscheidungssysteme. Das dauert, und genau dort entsteht die Disruption.',u:'https://www.avigoldfarb.com/powerandprediction'},
+  {k:'read',x:58,y:60,n:'Cybernetic Teammate',t:'The Cybernetic Teammate: A Field Experiment on Generative AI and Teamwork',a:'Dell’Acqua, Ayoubi, Lifshitz-Assaf, Sadun, Mollick u. a. · Organization Science 2026',d:'Feldexperiment mit 791 Fachleuten bei Procter & Gamble: Einzelne mit KI waren so gut wie Teams ohne KI, und die Lösungen wurden ausgewogener.',u:'https://doi.org/10.1287/orsc.2025.20702'}];
+ const field=$('field'),det=$('det'),mp=$('mp'),esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const pts=P.map((p,i)=>{const b=document.createElement('button');b.className='pt '+p.k+(p.l?' l':'');b.style.left=p.x+'%';b.style.top=p.y+'%';b.style.transitionDelay=(rm?0:.6+i*.12)+'s';b.innerHTML='<i></i><span>'+esc(p.n)+'</span>';b.setAttribute('aria-label',p.t);
+  b.addEventListener('click',()=>{pts.forEach(q=>q.classList.remove('sel'));b.classList.add('sel');
+   det.innerHTML='<small>'+(p.k=='mine'?'Geschrieben':'Gelesen')+'</small><h3>'+esc(p.n)+'</h3><em>'+esc(p.t)+'<br>'+esc(p.a)+'</em><p>'+esc(p.d)+'</p>'+(p.u?'<a class="go" href="'+p.u+'" target="_blank" rel="noopener">Zum Text</a>':'')});
+  field.appendChild(b);return b});
+ io.observe(mp);
+ document.querySelectorAll('.mfilter button').forEach(f=>f.addEventListener('click',()=>{document.querySelectorAll('.mfilter button').forEach(x=>x.classList.toggle('on',x==f));const v=f.dataset.f;pts.forEach((b,i)=>b.classList.toggle('dim',v!='all'&&P[i].k!=v))}));
+
  const hi=[...document.querySelectorAll('#hp img')],pn=$('pn');
  const notes=["Moment. Ich hab da eine Idee.","Passt. Machen wir.","Weitblick behalten."];let hk=0;
  if(!rm)setInterval(()=>{hi[hk].classList.remove('on');hk=(hk+1)%hi.length;hi[hk].classList.add('on');pn.style.opacity=0;setTimeout(()=>{pn.textContent=notes[hk];pn.style.opacity=1},400)},4500);
