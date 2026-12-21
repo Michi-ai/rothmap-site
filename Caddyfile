@@ -1,0 +1,22 @@
+{
+	email next@rothmap.ai
+}
+
+www.rothmap.ai {
+	redir https://rothmap.ai{uri} permanent
+}
+
+rothmap.ai {
+	root * /srv/repo/site
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+	@static path /img/* /fonts/*
+	header @static Cache-Control "public, max-age=604800"
+	file_server
+}

@@ -1,0 +1,26 @@
+# rothmap.ai: statische Website mit Caddy (automatisches HTTPS).
+# Beim Start holt der Container den aktuellen Stand dieses Repositorys von GitHub.
+# Aktualisieren: Änderungen nach master pushen, dann das Docker-Projekt neu starten.
+services:
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    command:
+      - sh
+      - -c
+      - >
+        rm -rf /srv/repo && mkdir -p /srv/repo &&
+        wget -qO- https://codeload.github.com/Michi-ai/rothmap-site/tar.gz/refs/heads/master
+        | tar xz -C /srv/repo --strip-components=1 &&
+        exec caddy run --config /srv/repo/Caddyfile --adapter caddyfile
+
+volumes:
+  caddy_data:
+  caddy_config:
