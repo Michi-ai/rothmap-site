@@ -21,6 +21,25 @@ services:
         | tar xz -C /srv/repo --strip-components=1 &&
         exec caddy run --config /srv/repo/Caddyfile --adapter caddyfile
 
+  # "Steig ein!": nimmt anonyme Anregungen an und schickt sie per Mail (Hostinger Mail API).
+  # Der Token steht NICHT im Repository, sondern nur in den Umgebungsvariablen des Docker-Projekts am VPS.
+  mitfahren:
+    image: node:22-alpine
+    restart: unless-stopped
+    environment:
+      - MAIL_TOKEN=${MAIL_TOKEN}
+      - MAIL_TO=next@rothmap.ai
+      - MAIL_FROM=next@rothmap.ai
+      - SEND_TEST=${SEND_TEST:-0}
+    command:
+      - sh
+      - -c
+      - >
+        rm -rf /app && mkdir -p /app &&
+        wget -qO- https://codeload.github.com/Michi-ai/rothmap-site/tar.gz/refs/heads/master
+        | tar xz -C /app --strip-components=1 &&
+        exec node /app/mitfahren/server.js
+
 volumes:
   caddy_data:
   caddy_config:

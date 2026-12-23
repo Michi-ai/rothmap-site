@@ -18,5 +18,11 @@ rothmap.ai {
 	}
 	@static path /img/* /fonts/*
 	header @static Cache-Control "public, max-age=604800"
+	handle /api/mitfahren {
+		request_body {
+			max_size 16KB
+		}
+		reverse_proxy mitfahren:8787
+	}
 	file_server
 }
