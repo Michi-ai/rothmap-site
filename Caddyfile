@@ -26,3 +26,17 @@ rothmap.ai {
 	}
 	file_server
 }
+
+# n8n (eigenes Docker-Projekt "n8n" im selben Docker-Netz, kein eigener offener Port)
+n8n.rothmap.ai {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Robots-Tag "noindex, nofollow"
+		-Server
+	}
+	reverse_proxy n8n:5678 {
+		flush_interval -1
+	}
+}
