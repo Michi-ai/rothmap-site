@@ -24,6 +24,12 @@ rothmap.ai {
 		}
 		reverse_proxy mitfahren:8787
 	}
+	handle /api/hupen {
+		request_body {
+			max_size 1KB
+		}
+		reverse_proxy mitfahren:8787
+	}
 	file_server
 }
 
