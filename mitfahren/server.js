@@ -53,6 +53,7 @@ async function send(subject, text) {
 // "Kurz gehupt": zählt Klicks als Tagessummen, sonst wird nichts gespeichert.
 // Die Datei liegt in einem Docker-Volume und übersteht damit Neustarts.
 const HUP_FILE = process.env.HUP_FILE || '/data/hupen.json';
+const HUP_AB = 10;                              // Zahl erst ab hier öffentlich, darunter sieht sie nur Michi per Mail
 const HUP_LIMIT = 2000;                         // Obergrenze pro Stunde gegen Dauerfeuer
 const tag = d => new Date(d).toLocaleDateString('sv-SE', { timeZone: 'Europe/Vienna' });
 let hup = { gesamt: 0, tage: {}, gemeldet: tag(Date.now()) };
@@ -67,6 +68,8 @@ function hupSave(next) {                        // erst vollständig schreiben, 
   hup = next;
 }
 
+const hupZahl = () => ({ ok: true, n: hup.gesamt >= HUP_AB ? hup.gesamt : null });
+
 function hupen(req, res) {
   // Nur Klicks von der eigenen Seite zählen.
   let host = '';
@@ -79,7 +82,7 @@ function hupen(req, res) {
   try {
     hupSave({ ...hup, gesamt: hup.gesamt + 1, tage: { ...hup.tage, [t]: (hup.tage[t] || 0) + 1 } });
     hupCount++;
-    reply(res, 200, { ok: true });
+    reply(res, 200, hupZahl());
   } catch (e) {
     console.error('Hupen nicht gespeichert:', e.message);
     reply(res, 500, { ok: false });
@@ -109,6 +112,7 @@ function reply(res, code, obj) {
 }
 
 http.createServer((req, res) => {
+  if (req.method === 'GET' && req.url === '/api/hupen') return reply(res, 200, hupZahl());
   if (req.method === 'POST' && req.url === '/api/hupen') { req.resume(); return hupen(req, res); }
   if (req.method !== 'POST' || req.url !== '/api/mitfahren') return reply(res, 404, { ok: false });
   let body = '';

@@ -624,7 +624,7 @@ nav div a[href="#kontakt"]:hover{background:var(--pi);color:#111!important}
 /* Kurz gehupt: ein Klick, ohne Text */
 .hup{display:inline-flex;align-items:center;gap:12px;background:var(--pi);color:#0A0A0A;border:0;border-radius:999px;font:800 18px/1 "Roboto Condensed","Arial Narrow",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:14px 24px 14px 18px;min-height:56px;cursor:pointer;transition:transform .2s,background .3s,color .3s}
 .hup svg{width:36px;height:30px;flex:none}.hup .hb,.hup .hh{fill:currentColor}.hup .hw{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
-.hup span{text-align:left}.hup b,.hup small{display:block;font-weight:800}.hup small{font:600 13px/1.2 Inter,sans-serif;letter-spacing:0;text-transform:none;margin-top:4px}.hup.done small{display:none}
+.hup span{text-align:left}.hup b,.hup small{display:block;font-weight:800}.hup small{font:600 13px/1.2 Inter,sans-serif;letter-spacing:0;text-transform:none;margin-top:4px}.hup small:empty{display:none}
 .hup:hover{transform:scale(1.05)}.hup:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .hup.done{background:var(--ink);cursor:default;transform:none}.hup.honk svg{animation:honk .5s ease}
 @keyframes honk{0%,100%{transform:none}20%{transform:rotate(-14deg) scale(1.25)}45%{transform:rotate(10deg) scale(1.15)}70%{transform:rotate(-6deg)}}
@@ -983,10 +983,12 @@ nav div a[href="#kontakt"]:hover{background:var(--pi);color:#111!important}
   if(n>4){b.hidden=false;const lab=()=>b.textContent=l.classList.contains('all')?'Weniger zeigen ↑':'Alle '+n+' Notizen vom Rastplatz ↓';lab();
    b.addEventListener('click',()=>{l.classList.toggle('all');lab()})}})();
  (()=>{const bs=[...document.querySelectorAll('.hup')],m=document.querySelector('.hupm'),fl=document.querySelector('.hupf'),mf=document.getElementById('mitfahren');if(!bs.length)return;let st=0;
+  const kl=t=>bs.forEach(b=>b.querySelector('small').textContent=t),mal=n=>n.toLocaleString('de-AT')+' Mal gehupt';
+  fetch('/api/hupen').then(r=>r.json()).then(j=>{if(j.n&&st<2)kl('gefällt mir · '+mal(j.n))}).catch(()=>{});
   const lab=t=>bs.forEach(b=>b.querySelector('b').textContent=t);
   bs.forEach(b=>b.addEventListener('click',async()=>{if(st)return;st=1;bs.forEach(x=>{x.classList.remove('honk');void x.offsetWidth;x.classList.add('honk')});
    try{const r=await fetch('/api/hupen',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw 0;
-    st=2;lab('Gehupt. Danke!');m.textContent='Hab dich gehört. Gute Fahrt!';bs.forEach(x=>{x.classList.add('done');x.setAttribute('aria-disabled','true');x.setAttribute('aria-label','Gehupt. Danke!')})}
+    st=2;lab('Gehupt. Danke!');kl(j.n?mal(j.n):'');m.textContent='Hab dich gehört. Gute Fahrt!';bs.forEach(x=>{x.classList.add('done');x.setAttribute('aria-disabled','true');x.setAttribute('aria-label','Gehupt. Danke!')})}
    catch(_){st=0;lab('Nochmal hupen');m.textContent='Die Hupe klemmt gerade. Probier es gleich noch einmal.'}}));
   const weg=()=>fl.classList.toggle('weg',mf.getBoundingClientRect().top<innerHeight*.85);addEventListener('scroll',weg,{passive:true});addEventListener('resize',weg);weg()})();
 </script>
